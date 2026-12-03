@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BlackFridayPromo from '@/components/BlackFridayPromo';
+import HeroSnow from '@/components/holiday/HeroSnow';
 
 const GA_MEASUREMENT_ID = 'G-0GRSJMW0NQ';
 
@@ -83,6 +84,7 @@ export default function RootLayout({ children }) {
         <main>{children}</main>
         <Footer />
         <BlackFridayPromo />
+        <HeroSnow />
       </body>
     </html>
   );

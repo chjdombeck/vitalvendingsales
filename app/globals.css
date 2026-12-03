@@ -17,3 +17,16 @@ body {
   background: #fff;
   color: #3D4D5C;
 }
+
+/* ---------- Holiday decorations (Dec 2026) ---------- */
+.holiday-hat {
+  transform-origin: 48% 77%;
+  animation: holiday-hat-sway 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes holiday-hat-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(1.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-hat { animation: none; }
+}

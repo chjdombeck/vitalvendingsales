@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { isBlackFridayActive } from '@/lib/promo';
+import { useHolidaySeason } from '@/lib/holiday';
+import SantaHat from '@/components/holiday/SantaHat';
 
 const SERVICES_MENU = [
   { href: '/request-service?tab=maintenance', label: 'Fix My Machine' },
@@ -61,6 +63,7 @@ export default function Navbar() {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   // Checked in the browser (not at build time) so the link hides itself after the promo ends.
+  const holiday = useHolidaySeason();
   const [showBF, setShowBF] = useState(true);
   useEffect(() => { setShowBF(isBlackFridayActive()); }, []);
 
@@ -83,7 +86,8 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-20 lg:h-24">
 
             {/* Logo */}
-            <Link href="/" className="flex-shrink-0">
+            <Link href="/" className="relative flex-shrink-0">
+              {holiday && <SantaHat className="absolute pointer-events-none" style={{ width: '24.6%', left: '37.8%', top: '-17.5%', zIndex: 1 }} />}
               <Image
                 src="/VitalLogoandmoreTEXTONLY.png"
                 alt="Vital Vending Sales"
