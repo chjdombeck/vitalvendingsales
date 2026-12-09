@@ -164,8 +164,8 @@ export default function HeroSnow() {
 
       let last = performance.now();
       const tick = (now) => {
-        // 0.375 of the original speed for fall, sway and spin; keeps the size-based speed mix.
-        const dt = Math.min((now - last) / 16.67, 3) * 0.375; last = now;
+        // 0.1875 of the original speed for fall, sway and spin; keeps the size-based speed mix.
+        const dt = Math.min((now - last) / 16.67, 3) * 0.1875; last = now;
         for (const f of flakes) {
           f.drift += 0.01 * dt;
           f.y += f.vy * dt;
